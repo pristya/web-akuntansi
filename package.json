@@ -4,13 +4,13 @@
   "main": "index.js",
   "scripts": {
     "typeorm": "typeorm-ts-node-commonjs",
-    "generate-migration": "npm run typeorm migration:generate -- $1 -d ./data-source.ts",
+    "generate-migration": "npm run typeorm migration:generate -- -d ./data-source.ts",
     "migrate": "npm run typeorm migration:run -- -d ./data-source.ts",
     "codegen": "codegen-nodejs-typeorm -d design -o types",
     "codegen-init": "npx ts-node ./generate-initial-api.ts",
     "build": "rm -rf dist && tsc",
     "start": "node dist",
-    "dev": "npm run build && npm start"
+    "dev": "npx tsc && node dist"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.5.2",
     "typescript": "^5.9.2"
   },
@@ -28,6 +29,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
     "dotenv": "^17.2.3",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.15.2",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",
